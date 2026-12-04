@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mark Kasdorf</title>
+<meta name="description" content="Mark Kasdorf, 15, Wayland, Massachusetts. I build with AI agents: Mold3D, Max Mail, Wave, Watchdog.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#fff; --panel:#f5f5f7; --ink:#1d1d1f; --mute:#6e6e73; --line:rgba(0,0,0,.1);
+  --accent:#0071e3; --link:#0066cc; --track:rgba(118,118,128,.12);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --gx:clamp(20px,5vw,64px);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --tabh:calc(49px + env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+p,h1,h2{margin:0}
+h1,h2{font:inherit}
+button{font:inherit;color:inherit}
+::selection{background:rgba(0,113,227,.22)}
+:focus-visible{outline:3px solid rgba(0,113,227,.55);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:99;border-radius:10px}
+.skip:focus{left:8px}
+
+.app{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+
+/* navigation: top bar on laptop, iOS tab bar on phone */
+.bar{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;height:52px;padding:0 var(--gx);border-bottom:.5px solid var(--line)}
+.bar::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.72);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.mark{font:600 19px/1 var(--sans);letter-spacing:-.022em;white-space:nowrap}
+.tabs{display:flex;gap:4px}
+.tabs a{display:flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;font:500 14px/1 var(--sans);color:var(--mute);transition:background .2s,color .2s}
+.tabs a svg{display:none}
+.tabs a[aria-selected="true"]{color:var(--ink);background:var(--panel)}
+@media(hover:hover){.tabs a:hover{color:var(--ink)}}
+
+main{position:relative;min-height:0}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:clamp(14px,3.2vh,40px) var(--gx) clamp(16px,3.6vh,44px);text-align:center}
+.view:focus{outline:none}
+
+/* project screen */
+.head{flex:none;max-width:44rem}
+.t{font:700 clamp(34px,6.4vh,64px)/1.04 var(--sans);letter-spacing:-.034em}
+.lede{margin-top:clamp(4px,.8vh,10px);font:400 clamp(17px,2.7vh,25px)/1.25 var(--sans);letter-spacing:-.016em;color:var(--mute)}
+.vhost{flex:1 1 0;min-height:0;width:100%;margin:clamp(12px,2.4vh,28px) 0;container-type:size;display:grid;place-items:center}
+.vwrap{position:relative;width:min(100cqw,calc(100cqh*16/9));aspect-ratio:16/9;border-radius:clamp(16px,2.2vw,24px);overflow:hidden;background:var(--panel);box-shadow:0 0 0 .5px var(--line),0 10px 40px rgba(0,0,0,.1)}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.snd{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:99px;background:rgba(29,29,31,.72);color:#fff;font:500 15px/1 var(--sans);cursor:pointer;-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);transition:background .25s var(--ease),transform .2s var(--ease)}
+.snd:active{transform:scale(.96)}
+.snd[aria-pressed="true"]{background:var(--accent)}
+.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.snd .on{display:none}.snd[aria-pressed="true"] .on{display:block}.snd[aria-pressed="true"] .off{display:none}
+@media(hover:hover){.snd:hover{background:rgba(29,29,31,.88)}.snd[aria-pressed="true"]:hover{background:#0077ed}}
+
+.act{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:99px;background:var(--accent);color:#fff;font:500 17px/1 var(--sans);letter-spacing:-.011em;transition:background .2s,transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{background:#0077ed}}
+.cap{font-size:13px;line-height:1.3;color:var(--mute)}
+.pillnote{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--panel);color:var(--mute);font:500 17px/1 var(--sans)}
+.more{display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--link);font:400 17px/1 var(--sans);letter-spacing:-.011em;cursor:pointer}
+.more svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px;transition:transform .2s var(--ease)}
+@media(hover:hover){.more:hover{text-decoration:underline}.more:hover svg{transform:translateX(2px)}}
+
+/* home */
+.home{justify-content:center}
+.home .mid{margin:auto 0;max-width:46rem;display:flex;flex-direction:column;align-items:center}
+.home h1{font:700 clamp(40px,min(11.5vh,11.6vw),108px)/1 var(--sans);letter-spacing:-.04em}
+.home .hero{margin-top:clamp(12px,2.6vh,28px);font:600 clamp(20px,3.5vh,32px)/1.2 var(--sans);letter-spacing:-.022em}
+.home .peek{margin-top:clamp(12px,2.4vh,26px);font:400 clamp(15px,2.2vh,19px)/1.45 var(--sans);color:var(--mute);max-width:36rem}
+.home .more{margin-top:6px}
+.foot p{flex:0 0 100%}.foot{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;font-size:13px;line-height:1.5;color:var(--mute)}
+.foot a{color:var(--link);display:inline-flex;align-items:center;min-height:28px}
+@media(hover:hover){.foot a:hover{text-decoration:underline}}
+
+/* sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32)}
+.sheet{position:fixed;z-index:41;background:#fff;color:var(--ink);text-align:left;display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(0,0,0,.28);outline:none;
+  inset:0;margin:auto;width:min(640px,calc(100vw - 48px));height:fit-content;max-height:min(86vh,720px);border-radius:22px;padding:30px 36px 32px}
+.sheet .grab{display:none}
+.sheet h2{font:700 clamp(22px,3.4vh,30px)/1.1 var(--sans);letter-spacing:-.026em;padding-right:44px;flex:none}
+.sbody{margin-top:clamp(10px,1.8vh,18px);min-height:0;overflow-y:auto;font-size:clamp(14.5px,2.15vh,17px);line-height:1.47}
+.sbody p+p{margin-top:.8em}
+.sbody .note{color:var(--mute)}
+.sbody a.lk{color:var(--link)}
+@media(hover:hover){.sbody a.lk:hover{text-decoration:underline}}
+.sbody ol{margin:0;padding:0 0 0 1.4em}
+.sbody li+li{margin-top:.6em}
+.sbody .sub{margin-top:1em}
+.x{position:absolute;top:14px;right:14px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--track);color:var(--mute);cursor:pointer;transition:background .2s}
+.x::after{content:"";position:absolute;inset:-6px}
+.x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(hover:hover){.x:hover{background:rgba(118,118,128,.22)}}
+
+@media(max-width:899px){
+  .app{grid-template-rows:minmax(0,1fr);padding-bottom:var(--tabh)}
+  .bar{position:fixed;left:0;right:0;bottom:0;height:var(--tabh);padding:0;border-bottom:0;border-top:.5px solid var(--line);display:block}
+  .bar::before{background:rgba(249,249,249,.8)}
+  .mark{display:none}
+  .tabs{height:49px;gap:0}
+  .tabs a{flex:1;flex-direction:column;justify-content:center;gap:3px;min-height:49px;padding:0;border-radius:0;font:500 10px/1 var(--sans);letter-spacing:.01em;background:none!important;color:#8e8e93}
+  .tabs a svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .tabs a[aria-selected="true"]{color:var(--accent)}
+  .view{padding-top:clamp(14px,3vh,28px)}
+  .sheet{inset:auto 0 0 0;margin:0;width:100%;height:fit-content;max-height:calc(100dvh - 24px);border-radius:14px 14px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom))}
+  .sheet .grab{display:block;position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:rgba(60,60,67,.3)}
+  .x{top:16px;right:14px}
+}
+@media(max-width:899px) and (max-height:700px){.t{font-size:32px}.vhost{margin:10px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#panels">Skip to content</a>
+<div class="app" id="app">
+  <header class="bar">
+    <a class="mark" href="#home">Mark Kasdorf</a>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <a role="tab" id="t-home" href="#home" aria-controls="v-home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg><span>Home</span></a>
+      <a role="tab" id="t-mold3d" href="#mold3d" aria-controls="v-mold3d" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Mold3D</span></a>
+      <a role="tab" id="t-maxmail" href="#maxmail" aria-controls="v-maxmail" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Max Mail</span></a>
+      <a role="tab" id="t-wave" href="#wave" aria-controls="v-wave" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5h-.5a6 6 0 0 1-5-2.7L3.8 14.8a1.5 1.5 0 0 1 2.5-1.6L8 15.2"/></svg><span>Wave</span></a>
+      <a role="tab" id="t-watchdog" href="#watchdog" aria-controls="v-watchdog" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 7.7 7.5 9.5 4.5-1.8 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="11.5" r="2.2"/></svg><span>Watchdog</span></a>
+    </nav>
+  </header>
+
+  <main id="panels">
+    <section class="view home" id="v-home" role="tabpanel" aria-labelledby="t-home" tabindex="-1" hidden>
+      <div class="mid">
+        <h1>Hi, I'm Mark.</h1>
+        <p class="hero">I'm 15, from Wayland, Massachusetts, and I'm obsessed with AI engineering.</p>
+        <p class="peek">I build my own tools with AI agents. Everything on this site started as a problem I actually had.</p>
+        <a class="more" href="#home/story" data-more>Read my story<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+      <footer class="foot">
+        <p>Built by me, with a lot of help from AI.</p>
+        <a href="https://github.com/marklkasdorf-del">GitHub →</a>
+        <a href="mailto:mark.l.kasdorf@gmail.com">Email →</a>
+      </footer>
+    </section>
+
+    <section class="view" id="v-mold3d" role="tabpanel" aria-labelledby="t-mold3d" tabindex="-1" hidden>
+      <div class="head"><h1 class="t">Mold3D</h1><p class="lede">AI that designs parts you can actually print</p></div>
+      <figure class="vhost" data-video="mold3d" style="margin-inline:0"><div class="vwrap"><video autoplay muted loop playsinline preload="none" poster="videos/mold3d-poster.jpg" data-src="videos/mold3d.mp4" aria-label="Animated demo of Mold3D"></video></div></figure>
+      <div class="act">
+        <a class="btn" href="https://github.com/marklkasdorf-del/mold3d" target="_blank" rel="noopener">Get it on GitHub</a>
+        <a class="more" href="#mold3d/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+    </section>
+
+    <section class="view" id="v-maxmail" role="tabpanel" aria-labelledby="t-maxmail" tabindex="-1" hidden>
+      <div class="head"><h1 class="t">Max Mail</h1><p class="lede">Email my AI from any computer</p></div>
+      <figure class="vhost" data-video="maxmail" style="margin-inline:0"><div class="vwrap"><video autoplay muted loop playsinline preload="none" poster="videos/maxmail-poster.jpg" data-src="videos/maxmail.mp4" aria-label="Animated demo of Max Mail"></video></div></figure>
+      <div class="act">
+        <span class="pillnote">Personal project, not public</span>
+        <a class="more" href="#maxmail/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+    </section>
+
+    <section class="view" id="v-wave" role="tabpanel" aria-labelledby="t-wave" tabindex="-1" hidden>
+      <div class="head"><h1 class="t">Wave</h1><p class="lede">Control your Mac with your hand</p></div>
+      <figure class="vhost" data-video="wave" style="margin-inline:0"><div class="vwrap"><video autoplay muted loop playsinline preload="none" poster="videos/wave-poster.jpg" data-src="videos/wave.mp4" aria-label="Animated demo of Wave"></video></div></figure>
+      <div class="act">
+        <a class="btn" href="downloads/Wave.zip" download data-dl>Download Wave for Mac</a>
+        <p class="cap">Free, macOS 14+, Apple Silicon</p>
+        <a class="more" href="#wave/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+    </section>
+
+    <section class="view" id="v-watchdog" role="tabpanel" aria-labelledby="t-watchdog" tabindex="-1" hidden>
+      <div class="head"><h1 class="t">Watchdog</h1><p class="lede">A face lock for your Mac apps</p></div>
+      <figure class="vhost" data-video="watchdog" style="margin-inline:0"><div class="vwrap"><video autoplay muted loop playsinline preload="none" poster="videos/watchdog-poster.jpg" data-src="videos/watchdog.mp4" aria-label="Animated demo of Watchdog"></video></div></figure>
+      <div class="act">
+        <span class="pillnote">Coming soon</span>
+        <a class="more" href="#watchdog/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1" hidden>
+  <div class="grab" aria-hidden="true"></div>
+  <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"/></svg></button>
+  <h2 id="sh-t"></h2>
+  <div class="sbody" id="sbody"></div>
+</div>
+
+<script>
+(function(){
+  var ids=["home","mold3d","maxmail","wave","watchdog"];
+  var titles={home:"Mark Kasdorf",mold3d:"Mold3D | Mark Kasdorf",maxmail:"Max Mail | Mark Kasdorf",wave:"Wave | Mark Kasdorf",watchdog:"Watchdog | Mark Kasdorf"};
+  var C={
+    home:{h:"My story",p:[
+      "Most of my time outside school goes into one question: where exactly does an AI agent break? Find it, fix it, push further.",
+      "That's how I built Max, my AI agent. It runs on a computer at home, remembers my life and every project I'm working on, and I can reach it from anywhere by email or text. It doesn't just answer. It opens real work sessions, builds things, and reports back when they're done.",
+      "Same with Mold3D: you describe a part in plain English and get a file that actually fits and prints. In a blind test against Meshy, a 3D AI company, a judge picked Mold3D's part 9 times out of 10. Wave runs my Mac off hand signs.",
+      "Then there's Watchdog. It guards every app on my Mac and only opens for my face or a secret hand sign, with a blink and head-turn check so a photo can't fool it. If someone walks up behind me, it blurs the screen.",
+      "And LTFI, which keeps me honest. It notices when I open my work and offers to start the clock, pauses it if I drift to YouTube or a game for more than a couple of minutes, and tells me when I'm fading. It knows my sharpest hours of the day, holds me to a weekly minimum, and if I miss it, the gap rolls into next week with 25% interest.",
+      "Agents made code cheap. They didn't make judgment cheap. The work that matters now is deciding exactly what should exist, then proving it does what you claim. That's the work I care about.",
+      "I'm a freshman. No audience, no company yet. If you're further down this road than me, I want to talk."]},
+    mold3d:{h:"Mold3D",p:[
+      "You describe a part in plain English and the AI designs it. Before you print anything it has to pass real checks: does it fit, will it print, do the moving parts actually move.",
+      "I tested it against Meshy, a 3D AI company, on the same 10 prompts. A judge who didn't know which model was which picked Mold3D 9 out of 10 times. Meshy's files came out the wrong size every time. Meshy still makes better looking animals, so that part is on me to fix. (Judged from renders, real prints coming.)",
+      "Free and open source."],
+      links:'<a class="lk" href="https://marklkasdorf-del.github.io/mold3d/" target="_blank" rel="noopener">Website →</a> &nbsp; <a class="lk" href="https://github.com/marklkasdorf-del/mold3d" target="_blank" rel="noopener">GitHub →</a>'},
+    maxmail:{h:"Max Mail",p:[
+      "At school I can't install anything, and I'm not trying to. But I can send an email. So I gave my AI assistant, Max, its own email address. I write \"max\" plus whatever I need, it does the work on my computer at home, and it writes back with the answer, the finished file, or a picture.",
+      "If a job is big it opens a full work session, and I can just reply to the email to steer it. It also knows our school's rotating schedule, so \"max what's next\" tells me my next class and my lunch.",
+      "Only my emails get through. It checks that a message really came from me, not just from someone typing my name.",
+      "No apps, no installs, nothing that breaks any rules. It's just email.",
+      {n:"(Personal project, not public.)"}]},
+    wave:{h:"Wave",p:[
+      "I made Wave for my Intro to Innovation class. You hold up a hand pose to the webcam and your Mac does something: one finger for the next video, a fist to play or pause, thumbs up or down to scroll, an open palm to jump to a safe page.",
+      "My first version used swipes. On my real hand they felt broken, so I threw them out and switched to poses you hold. You can also teach it your own hand.",
+      "Everything stays on your Mac. Nothing gets uploaded."],
+      links:'<a class="lk" href="#wave/install" data-sw>First-open steps →</a>'},
+    watchdog:{h:"Watchdog",p:[
+      "Watchdog guards the apps you pick. It knows my face, opens with a secret hand sign, and blurs the screen if someone is looking over my shoulder.",
+      "Coming soon."]}
+  };
+  var INSTALL={h:"Opening Wave the first time",steps:[
+    "Unzip it and open Wave.",
+    "macOS will block it the first time. Click Done.",
+    "Open System Settings, then Privacy & Security, scroll down, and click \"Open Anyway\" next to Wave.",
+    "Open Wave again and confirm."],
+    note:"Needs camera + Accessibility permission (Wave will ask)."};
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+  var app=document.getElementById("app"),scrim=document.getElementById("scrim"),sheet=document.getElementById("sheet"),sbody=document.getElementById("sbody"),sh=document.getElementById("sh-t");
+  var cur=null,open=null,pushed=false,opener=null,V={},tabs={};
+  ids.forEach(function(i){V[i]=document.getElementById("v-"+i);tabs[i]=document.getElementById("t-"+i)});
+
+  function phone(){return window.innerWidth<900}
+  function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+  function anim(el,frames,ms,opt){
+    if(reduce.matches||!el.animate)return {finished:Promise.resolve()};
+    var o={duration:ms,easing:"cubic-bezier(.32,.72,0,1)"};for(var k in opt)o[k]=opt[k];
+    return el.animate(frames,o);
+  }
+
+  /* ---------- videos: poster always; sound button once the file really loads ---------- */
+  var ICON='<svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5m0-5-5 5"/></svg><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/></svg>';
+  function vids(){return [].slice.call(document.querySelectorAll("video[data-src]"))}
+  function setSound(vd,on){
+    vd.muted=!on;
+    var b=vd.parentNode.querySelector(".snd");
+    if(b){b.setAttribute("aria-pressed",on);b.querySelector("span").textContent=on?"Sound off":"Sound on"}
+  }
+  function syncPlay(vd){
+    if(!vd.dataset.live)return;
+    var showing=!!vd.offsetParent&&!document.hidden;
+    if(!showing){vd.pause();if(!vd.muted)setSound(vd,false);return}
+    if(reduce.matches){vd.pause();return}
+    var p=vd.play();if(p&&p.catch)p.catch(function(){});
+  }
+  function syncAll(){vids().forEach(syncPlay)}
+  function loadVideo(vd){
+    if(vd.dataset.started)return;vd.dataset.started="1";
+    function live(){
+      vd.dataset.live="1";
+      if(reduce.matches){vd.controls=true;vd.removeAttribute("autoplay")}
+      else{
+        var b=document.createElement("button");b.type="button";b.className="snd";b.setAttribute("aria-pressed","false");
+        b.innerHTML=ICON+"<span>Sound on</span>";
+        b.addEventListener("click",function(){
+          if(vd.muted){
+            vids().forEach(function(o){if(o!==vd&&!o.muted)setSound(o,false)});
+            vd.currentTime=0;setSound(vd,true);var p=vd.play();if(p&&p.catch)p.catch(function(){setSound(vd,false)});
+          }else setSound(vd,false);
+        });
+        vd.parentNode.appendChild(b);
+      }
+      syncAll();
+    }
+    vd.addEventListener("loadedmetadata",live,{once:true});
+    vd.addEventListener("error",function(){vd.removeAttribute("src")},{once:true});
+    vd.preload="auto";vd.src=vd.dataset.src;
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(id){
+    if(id===cur)return;
+    var first=cur===null;
+    ids.forEach(function(i){
+      var on=i===id;
+      V[i].hidden=!on;tabs[i].setAttribute("aria-selected",on);tabs[i].tabIndex=on?0:-1;
+    });
+    cur=id;document.title=titles[id];
+    if(!first)anim(V[id],[{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"none"}],360);
+    var vd=V[id].querySelector("video[data-src]");if(vd)loadVideo(vd);
+    syncAll();
+  }
+
+  /* ---------- sheet ---------- */
+  function render(id,kind){
+    var h,html="";
+    if(kind==="install"){
+      h=INSTALL.h;
+      html="<ol>"+INSTALL.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ol><p class="note sub">'+esc(INSTALL.note)+"</p>";
+    }else{
+      var c=C[id];h=c.h;
+      html=c.p.map(function(p){return typeof p==="string"?"<p>"+esc(p)+"</p>":'<p class="note">'+esc(p.n)+"</p>"}).join("");
+      if(c.links)html+='<p class="sub">'+c.links+"</p>";
+    }
+    sh.textContent=h;sbody.innerHTML=html;sbody.scrollTop=0;
+  }
+  function openSheet(id,kind){
+    var was=!!open;
+    render(id,kind);
+    if(was){open={id:id,kind:kind};return}
+    open={id:id,kind:kind};
+    if(!opener||!document.contains(opener))opener=null;
+    scrim.hidden=false;sheet.hidden=false;app.inert=true;
+    document.documentElement.style.overscrollBehavior="none";
+    anim(scrim,[{opacity:0},{opacity:1}],300);
+    if(phone())anim(sheet,[{transform:"translateY(100%)"},{transform:"none"}],520);
+    else anim(sheet,[{opacity:0,transform:"scale(.95)"},{opacity:1,transform:"none"}],380);
+    sheet.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if(!open)return;open=null;
+    var o=opener;opener=null;
+    app.inert=false;
+    function done(){scrim.hidden=true;sheet.hidden=true;if(o&&document.contains(o))o.focus({preventScroll:true})}
+    if(reduce.matches){done();return}
+    anim(scrim,[{opacity:1},{opacity:0}],220,{fill:"forwards"});
+    var a=phone()?anim(sheet,[{transform:"none"},{transform:"translateY(100%)"}],300,{fill:"forwards"}):anim(sheet,[{opacity:1,transform:"none"},{opacity:0,transform:"scale(.96)"}],200,{fill:"forwards"});
+    var fin=false;function once(){if(fin)return;fin=true;scrim.getAnimations().concat(sheet.getAnimations()).forEach(function(x){x.cancel()});done()}
+    a.finished.then(once,once);
+  }
+  function dismiss(){
+    if(!open)return;
+    if(pushed){pushed=false;history.back()}else{location.hash="#"+open.id}
+  }
+  function parse(){
+    var h=location.hash.replace(/^#/,""),p=h.split("/");
+    if(h==="story"||h==="more"){p=["home","story"]}
+    var id=ids.indexOf(p[0])>-1?p[0]:"home",kind=null;
+    if(p[1]==="more"||p[1]==="story")kind="more";
+    else if(p[1]==="install"&&id==="wave")kind="install";
+    return {id:id,kind:kind};
+  }
+  function route(){
+    var r=parse();
+    setTab(r.id);
+    if(r.kind)openSheet(r.id,r.kind);else closeSheet();
+  }
+  function replaceTo(hash){history.replaceState(null,"",hash);route()}
+
+  window.addEventListener("hashchange",route);
+  document.addEventListener("visibilitychange",syncAll);
+  reduce.addEventListener&&reduce.addEventListener("change",syncAll);
+
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a");
+    if(a&&a.hasAttribute("data-more")){
+      e.preventDefault();opener=a;pushed=true;location.hash=a.getAttribute("href");return;
+    }
+    if(a&&a.hasAttribute("data-sw")){e.preventDefault();replaceTo(a.getAttribute("href"));return}
+    if(a&&a.hasAttribute("data-dl")){opener=a;pushed=true;location.hash="#wave/install";return} // download proceeds
+    if(e.target===scrim)dismiss();
+    if(e.target.closest&&e.target.closest(".x"))dismiss();
+  });
+  document.addEventListener("keydown",function(e){
+    if(open){
+      if(e.key==="Escape"){e.preventDefault();dismiss();return}
+      if(e.key==="Tab"){
+        var f=[].slice.call(sheet.querySelectorAll("button,a[href]")).filter(function(n){return n.offsetParent});
+        if(!f.length)return;
+        var i=f.indexOf(document.activeElement);
+        if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+        else if(!e.shiftKey&&(i===f.length-1)){e.preventDefault();f[0].focus()}
+      }
+    }
+  });
+  // arrow keys move between tabs
+  document.querySelector(".tabs").addEventListener("keydown",function(e){
+    var k=e.key,i=ids.indexOf(cur),n=null;
+    if(k==="ArrowRight"||k==="ArrowDown")n=(i+1)%ids.length;
+    else if(k==="ArrowLeft"||k==="ArrowUp")n=(i+ids.length-1)%ids.length;
+    else if(k==="Home")n=0;else if(k==="End")n=ids.length-1;
+    if(n===null)return;
+    e.preventDefault();location.hash="#"+ids[n];tabs[ids[n]].focus();
+  });
+  // swipe the sheet down to dismiss (phone)
+  (function(){
+    var y0=null;
+    sheet.addEventListener("touchstart",function(e){y0=(e.touches.length===1&&sbody.scrollTop<=0)?e.touches[0].clientY:null},{passive:true});
+    sheet.addEventListener("touchend",function(e){
+      if(y0===null)return;var dy=e.changedTouches[0].clientY-y0;y0=null;
+      if(dy>80&&phone())dismiss();
+    },{passive:true});
+  })();
+
+  route();
+})();
+</script>
+</body>
+</html>
