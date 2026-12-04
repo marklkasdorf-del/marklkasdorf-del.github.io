@@ -83,6 +83,45 @@ main{position:relative;min-height:0}
 .foot a{color:var(--link);display:inline-flex;align-items:center;min-height:28px}
 @media(hover:hover){.foot a:hover{text-decoration:underline}}
 
+/* work */
+.work{justify-content:center}
+.work-inner{width:100%;max-width:820px;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.8vh,28px)}
+.work .head{max-width:760px}
+.work .t{font-size:clamp(32px,6vh,58px);line-height:1.04}
+.work .lede{max-width:660px;margin:14px auto 0;font-size:clamp(17px,2.5vh,22px);line-height:1.35}
+.work-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;text-align:left}
+.work-step{padding:22px 24px;border-radius:20px;background:var(--panel)}
+.work-step h2{font:600 19px/1.25 var(--sans);letter-spacing:-.02em}
+.work-step .duration{display:block;margin-top:4px;font:500 14px/1.3 var(--sans);color:var(--mute)}
+.work-step p{margin-top:12px;font-size:17px;line-height:1.4}
+.work-email{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:0 4px;align-content:center;min-height:36px;font-size:14px;line-height:1.3;color:var(--link)}
+.work-proof{max-width:610px;font-size:14px;line-height:1.4;color:var(--mute)}
+.work-links{display:flex;justify-content:center;gap:16px;margin-top:-12px}
+@media(max-width:899px){
+  .work-inner{max-width:560px;gap:16px}
+  .work .t{font-size:clamp(32px,5.5vw,44px)}
+  .work .lede{margin-top:10px;font-size:17px;line-height:1.3}
+  .work-steps{grid-template-columns:1fr;gap:10px}
+  .work-step{padding:14px 16px;border-radius:16px}
+  .work-step h2{font-size:17px}
+  .work-step .duration{display:inline;margin:0 0 0 8px;font-size:13px;white-space:nowrap}
+  .work-step p{margin-top:6px;font-size:15px;line-height:1.3}
+  .work-proof{font-size:13px;line-height:1.3}
+  .work-links{margin-top:-12px;gap:12px}
+}
+@media(max-width:899px) and (max-height:700px){
+  .work{padding-top:14px;padding-bottom:12px}
+  .work-inner{gap:10px}
+  .work .t{font-size:32px}
+  .work .lede{margin-top:8px;font-size:16px;line-height:1.25}
+  .work-step{padding:11px 14px}
+  .work-step h2{font-size:16px}
+  .work-step p{margin-top:5px;font-size:14px;line-height:1.25}
+  .work .act{gap:0}
+  .work-email{font-size:13px}
+  .work-links{margin-top:-10px}
+}
+
 /* sheet */
 .scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.32)}
 .sheet{position:fixed;z-index:41;background:#fff;color:var(--ink);text-align:left;display:flex;flex-direction:column;box-shadow:0 20px 70px rgba(0,0,0,.28);outline:none;
@@ -131,6 +170,7 @@ main{position:relative;min-height:0}
       <a role="tab" id="t-maxmail" href="#maxmail" aria-controls="v-maxmail" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Max Mail</span></a>
       <a role="tab" id="t-wave" href="#wave" aria-controls="v-wave" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5h-.5a6 6 0 0 1-5-2.7L3.8 14.8a1.5 1.5 0 0 1 2.5-1.6L8 15.2"/></svg><span>Wave</span></a>
       <a role="tab" id="t-watchdog" href="#watchdog" aria-controls="v-watchdog" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 7.7 7.5 9.5 4.5-1.8 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="11.5" r="2.2"/></svg><span>Watchdog</span></a>
+      <a role="tab" id="t-work" href="#work" aria-controls="v-work" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a21 21 0 0 0 18 0M10 13.5h4"/></svg><span>Work</span></a>
     </nav>
   </header>
 
@@ -185,6 +225,33 @@ main{position:relative;min-height:0}
         <a class="more" href="#watchdog/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
       </div>
     </section>
+    <section class="view work" id="v-work" role="tabpanel" aria-labelledby="t-work" tabindex="-1" hidden>
+      <div class="work-inner">
+        <div class="head">
+          <h1 class="t">Custom AI systems for your team.</h1>
+          <p class="lede">Tell me the repetitive job your team hates. I'll build the tool that does it, and prove it works before you pay for the full build.</p>
+        </div>
+        <div class="work-steps">
+          <article class="work-step">
+            <h2>Step 1 - Teardown<span class="duration">3-5 days</span></h2>
+            <p>I study your biggest bottleneck and hand you a plan plus a working prototype.</p>
+          </article>
+          <article class="work-step">
+            <h2>Step 2 - Full build<span class="duration">1-3 weeks</span></h2>
+            <p>The finished tool, with checks built in, and you own all of the code.</p>
+          </article>
+        </div>
+        <div class="act">
+          <a class="btn" id="work-book" href="mailto:mark.l.kasdorf@gmail.com?subject=15-min%20workflow%20teardown&amp;body=Name%20%2F%20company%20%2F%20website%3A%0AOne%20repetitive%20workflow%20your%20team%20hates%3A%0ATools%20it%20touches%20%28GitHub%2C%20Slack%2C%20CAD%2C%20Excel%2C%20internal%20APIs...%29%3A%0AQuick%20prototype%2Faudit%2C%20or%20a%20full%20build%3F">Book a 15-min teardown</a>
+          <a class="work-email" href="mailto:mark.l.kasdorf@gmail.com"><span>Prefer to just email?</span> <span>mark.l.kasdorf@gmail.com</span></a>
+        </div>
+        <p class="work-proof">Built Mold3D, Max, Wave and Watchdog. A blind judge picked Mold3D's part 9 of 10 times against Meshy.</p>
+        <div class="work-links">
+          <a class="more" href="#work/automate" data-more>What I automate</a>
+          <a class="more" href="#work/proof" data-more>Proof</a>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -198,8 +265,8 @@ main{position:relative;min-height:0}
 
 <script>
 (function(){
-  var ids=["home","mold3d","maxmail","wave","watchdog"];
-  var titles={home:"Mark Kasdorf",mold3d:"Mold3D | Mark Kasdorf",maxmail:"Max Mail | Mark Kasdorf",wave:"Wave | Mark Kasdorf",watchdog:"Watchdog | Mark Kasdorf"};
+  var ids=["home","mold3d","maxmail","wave","watchdog","work"];
+  var titles={home:"Mark Kasdorf",mold3d:"Mold3D | Mark Kasdorf",maxmail:"Max Mail | Mark Kasdorf",wave:"Wave | Mark Kasdorf",watchdog:"Watchdog | Mark Kasdorf",work:"Work | Mark Kasdorf"};
   var C={
     home:{h:"My story",p:[
       "Most of my time outside school goes into one question: where exactly does an AI agent break? Find it, fix it, push further.",
@@ -228,6 +295,18 @@ main{position:relative;min-height:0}
     watchdog:{h:"Watchdog",p:[
       "Watchdog guards the apps you pick. It knows my face, opens with a secret hand sign, and blurs the screen if someone is looking over my shoulder.",
       "Coming soon."]}
+  };
+  var WORK={
+    automate:{h:"What I automate",p:[
+      "Engineering/CAD ops: part generation, spec checks, BOM checks, docs.",
+      "Claude Code skills: turn your team's scripts and know-how into reusable agent skills.",
+      "Ops and data: replace copy-paste spreadsheet/email work with checked, automated pipelines.",
+      "Quick internal tools: a rough idea into a working web app or command-line tool in about a week."]},
+    proof:{h:"Proof",p:[
+      "Mold3D: every design has to pass real checks (fits, prints, moving parts move) before you print.",
+      "Wave and Max Mail: tools that plug into how a team already works (hand signs on a Mac; email-to-agent: email an agent and it does the job).",
+      "Speed: problem to working prototype in days.",
+      {n:"Mold3D's comparison against Meshy was judged from renders; real prints are still to come."}]}
   };
   var INSTALL={h:"Opening Wave the first time",steps:[
     "Unzip it and open Wave.",
@@ -308,7 +387,7 @@ main{position:relative;min-height:0}
       h=INSTALL.h;
       html="<ol>"+INSTALL.steps.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ol><p class="note sub">'+esc(INSTALL.note)+"</p>";
     }else{
-      var c=C[id];h=c.h;
+      var c=id==="work"?WORK[kind]:C[id];h=c.h;
       html=c.p.map(function(p){return typeof p==="string"?"<p>"+esc(p)+"</p>":'<p class="note">'+esc(p.n)+"</p>"}).join("");
       if(c.links)html+='<p class="sub">'+c.links+"</p>";
     }
@@ -346,7 +425,8 @@ main{position:relative;min-height:0}
     var h=location.hash.replace(/^#/,""),p=h.split("/");
     if(h==="story"||h==="more"){p=["home","story"]}
     var id=ids.indexOf(p[0])>-1?p[0]:"home",kind=null;
-    if(p[1]==="more"||p[1]==="story")kind="more";
+    if(id==="work"){if(p[1]==="automate"||p[1]==="proof")kind=p[1]}
+    else if(p[1]==="more"||p[1]==="story")kind="more";
     else if(p[1]==="install"&&id==="wave")kind="install";
     return {id:id,kind:kind};
   }
