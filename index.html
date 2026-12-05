@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mark Kasdorf</title>
-<meta name="description" content="Mark Kasdorf, 15, Massachusetts. I build with AI agents: Mold3D, Max Mail, Wave, Watchdog.">
+<meta name="description" content="Mark Kasdorf, 15, Massachusetts. I build with AI agents: Mold3D, Max Mail, Wave, Watchdog, LTFI.">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23ffffff'%3EM%3C/text%3E%3C/svg%3E">
@@ -170,6 +170,7 @@ main{position:relative;min-height:0}
       <a role="tab" id="t-maxmail" href="#maxmail" aria-controls="v-maxmail" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>Max Mail</span></a>
       <a role="tab" id="t-wave" href="#wave" aria-controls="v-wave" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11M11 11V4.5a1.5 1.5 0 0 1 3 0V11M14 11V6.5a1.5 1.5 0 0 1 3 0V14a6.5 6.5 0 0 1-6.5 6.5h-.5a6 6 0 0 1-5-2.7L3.8 14.8a1.5 1.5 0 0 1 2.5-1.6L8 15.2"/></svg><span>Wave</span></a>
       <a role="tab" id="t-watchdog" href="#watchdog" aria-controls="v-watchdog" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3 7.7 7.5 9.5 4.5-1.8 7.5-4.9 7.5-9.5V6z"/><circle cx="12" cy="11.5" r="2.2"/></svg><span>Watchdog</span></a>
+      <a role="tab" id="t-ltfi" href="#ltfi" aria-controls="v-ltfi" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3M12 14.5v2.5"/></svg><span>LTFI</span></a>
       <a role="tab" id="t-work" href="#work" aria-controls="v-work" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a21 21 0 0 0 18 0M10 13.5h4"/></svg><span>Work</span></a>
     </nav>
   </header>
@@ -225,6 +226,14 @@ main{position:relative;min-height:0}
         <a class="more" href="#watchdog/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
       </div>
     </section>
+    <section class="view" id="v-ltfi" role="tabpanel" aria-labelledby="t-ltfi" tabindex="-1" hidden>
+      <div class="head"><h1 class="t">LTFI</h1><p class="lede">Lock in for work, reading and podcasts. One weekly goal.</p></div>
+      <figure class="vhost" style="margin-inline:0"><img src="images/ltfi-hero.png" alt="LTFI, a Mac focus timer with weekly goals and on-device reading checks" width="1200" height="630" style="max-width:100cqw;max-height:100cqh;width:auto;height:auto;object-fit:contain;border-radius:20px"></figure>
+      <div class="act">
+        <a class="btn" href="downloads/LTFI-1.5.0.dmg" download>Download LTFI for Mac</a>
+        <a class="more" href="#ltfi/more" data-more>Read more<svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5"/></svg></a>
+      </div>
+    </section>
     <section class="view work" id="v-work" role="tabpanel" aria-labelledby="t-work" tabindex="-1" hidden>
       <div class="work-inner">
         <div class="head">
@@ -265,8 +274,8 @@ main{position:relative;min-height:0}
 
 <script>
 (function(){
-  var ids=["home","mold3d","maxmail","wave","watchdog","work"];
-  var titles={home:"Mark Kasdorf",mold3d:"Mold3D | Mark Kasdorf",maxmail:"Max Mail | Mark Kasdorf",wave:"Wave | Mark Kasdorf",watchdog:"Watchdog | Mark Kasdorf",work:"Work | Mark Kasdorf"};
+  var ids=["home","mold3d","maxmail","wave","watchdog","ltfi","work"];
+  var titles={home:"Mark Kasdorf",mold3d:"Mold3D | Mark Kasdorf",maxmail:"Max Mail | Mark Kasdorf",wave:"Wave | Mark Kasdorf",watchdog:"Watchdog | Mark Kasdorf",ltfi:"LTFI | Mark Kasdorf",work:"Work | Mark Kasdorf"};
   var C={
     home:{h:"My story",p:[
       "Most of my time outside school goes into one question: where exactly does an AI agent break? Find it, fix it, push further.",
@@ -294,7 +303,12 @@ main{position:relative;min-height:0}
       links:'<a class="lk" href="#wave/install" data-sw>First-open steps →</a>'},
     watchdog:{h:"Watchdog",p:[
       "Watchdog guards the apps you pick. It knows my face, opens with a secret hand sign, and blurs the screen if someone is looking over my shoulder.",
-      "Coming soon."]}
+      "Coming soon."]},
+    ltfi:{h:"LTFI",p:[
+      "LTFI stands for Lock The Fuck In. It's the Mac app I use to track my locked-in hours. You set a weekly min and max and start it from the menu bar. If YouTube or a game stays in front too long, the timer pauses.",
+      "Learn mode counts reading and podcasts too. The camera checks that you're there with a paper book. If your phone comes out, it warns you, then pauses. After each chapter you say your takeaway out loud and it's saved under that book.",
+      "Everything runs on your Mac. No account, no servers, and camera frames are never saved.",
+      {n:"First open: right-click LTFI in Applications and choose Open. If macOS blocks it, go to System Settings → Privacy & Security → Open Anyway. Needs macOS 14 or newer."}]}
   };
   var WORK={
     automate:{h:"What I automate",p:[
