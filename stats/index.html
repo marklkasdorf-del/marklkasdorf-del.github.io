@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Downloads | Mark Kasdorf</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--panel:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(0,0,0,.1);--link:#0066cc;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.47 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}a,button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid var(--link);outline-offset:4px}header,main,footer{width:min(1060px,100%);margin:auto;padding-inline:clamp(20px,5vw,64px)}header{padding-block:24px;border-bottom:1px solid var(--line)}header a{color:var(--ink);font-weight:600}main{padding-top:56px}h1{font-size:clamp(40px,7vw,64px);line-height:1.04;letter-spacing:-.034em;margin:0}h2{font-size:22px;margin:0;letter-spacing:-.02em}p{margin:12px 0 0}.muted{color:var(--mute)}.tools{display:flex;align-items:center;gap:16px;margin:24px 0;min-height:44px}.tools p{margin:0;font-size:14px}button{flex:none;font:500 15px var(--sans);border:1px solid var(--line);border-radius:99px;background:var(--panel);color:var(--ink);padding:12px 20px;min-height:44px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{padding:26px;border-radius:22px;background:var(--panel);min-width:0}.total{font-size:52px;font-weight:700;letter-spacing:-.035em;line-height:1.1;margin:20px 0 0;font-variant-numeric:tabular-nums}.label{font-size:14px;color:var(--mute);margin:4px 0 22px}.versions{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}.versions li{display:flex;justify-content:space-between;gap:16px;padding-top:14px;font-size:15px;overflow-wrap:anywhere}.versions span{font-variant-numeric:tabular-nums}.empty{font-size:14px;color:var(--mute)}.separate{margin-top:24px}.separate p{font-size:15px}.separate strong{font-variant-numeric:tabular-nums}footer{padding-block:28px 40px;font-size:13px;color:var(--mute)}
+@media(prefers-color-scheme:dark){:root{--bg:#171718;--panel:#242426;--ink:#f5f5f7;--mute:#a1a1a6;--line:rgba(255,255,255,.14);--link:#63aaff}}
+@media(max-width:700px){main{padding-top:36px}.grid{grid-template-columns:1fr}.card{padding:24px}.total{font-size:46px}.tools{align-items:flex-start}.tools p{padding-top:4px}}
+</style>
+<script src="stats.js" defer></script>
+</head>
+<body>
+<header><a href="/">Mark Kasdorf</a></header>
+<main>
+<h1>Downloads</h1>
+<p class="muted">App downloads from this site, counted by GitHub.</p>
+<div class="tools"><button id="refresh" type="button">Refresh</button><p id="status" class="muted" role="status" aria-live="polite">Loading counts…</p></div>
+<div class="grid" id="apps">
+<section class="card" data-app="wave" aria-labelledby="wave-title"><h2 id="wave-title">Wave</h2><p class="total">—</p><p class="label">Total downloads</p><ul class="versions"></ul></section>
+<section class="card" data-app="ltfi" aria-labelledby="ltfi-title"><h2 id="ltfi-title">LTFI</h2><p class="total">—</p><p class="label">Total downloads</p><ul class="versions"></ul></section>
+<section class="card" data-app="watchdog" aria-labelledby="watchdog-title"><h2 id="watchdog-title">Watchdog</h2><p class="total">—</p><p class="label">Total downloads</p><ul class="versions"></ul></section>
+</div>
+<section class="card separate" aria-labelledby="other-title"><h2 id="other-title">LTFI’s own GitHub repo</h2><p><a href="https://github.com/marklkasdorf-del/ltfi/releases/tag/v1.6.0">v1.6.0</a>: <strong id="ltfi-repo-count">—</strong> downloads</p><p class="muted">Separate from the site totals above.</p><p id="ltfi-repo-status" class="muted" role="status"></p></section>
+<noscript><p>Turn on JavaScript to load the public GitHub download counts.</p></noscript>
+</main>
+<footer><p>GitHub counts every download, including bots. Updates through the app aren't counted.</p><p>Counts are saved in this tab for 5 minutes. These are downloads, not unique people. The separate LTFI repo count is not included in site totals.</p></footer>
+</body>
+</html>
