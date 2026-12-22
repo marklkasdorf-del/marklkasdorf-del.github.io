@@ -8,7 +8,7 @@ The three current Download buttons use DMG assets on this repository’s GitHub 
 
 The unlisted [stats page](https://marklkasdorf-del.github.io/stats/) shows totals and version counts from GitHub’s public API. It also shows the LTFI repository’s v1.6.0 DMG count separately. No analytics service, cookies, or visitor tracking is used. Responses are cached in sessionStorage for five minutes; unavailable/rate-limited requests show a retry message, with saved counts labeled when available. The page supports the system light/dark setting and has a noindex directive.
 
-These are asset downloads, not unique people. Bots, testing, and direct GitHub asset downloads count too. Downloads before this change cannot be reconstructed. Sparkle continues to use `/downloads/` through the unchanged signed `/updates/*.xml` feeds, so in-app updates do not increase the release counts. The older `Wave.zip` and `LTFI-1.5.0.dmg` remain untouched and unlinked.
+These are asset downloads, not unique people. Bots, testing, and direct GitHub asset downloads count too. Downloads before this change cannot be reconstructed. Sparkle uses `/downloads/` for only the latest DMG for each app through the signed `/updates/*.xml` feeds, so in-app updates do not increase release counts. Older versions remain available in GitHub Releases as the download archive.
 
 ## Future app releases
 
