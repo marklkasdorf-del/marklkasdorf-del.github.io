@@ -4,7 +4,7 @@ Static GitHub Pages site: https://marklkasdorf-del.github.io
 
 ## Downloads and counts
 
-The three current Download buttons use DMG assets on this repository’s GitHub Releases. Each app version has its own tag, such as `wave-v1.5.0`, `ltfi-v1.6.0`, or `watchdog-v1.0.0`.
+The three current Download buttons use DMG assets on this repository’s GitHub Releases. The current tags are `wave-v1.14.0`, `ltfi-v1.6.3`, and `watchdog-v1.2.0`.
 
 The unlisted [stats page](https://marklkasdorf-del.github.io/stats/) shows totals and version counts from GitHub’s public API. It also shows the LTFI repository’s v1.6.0 DMG count separately. No analytics service, cookies, or visitor tracking is used. Responses are cached in sessionStorage for five minutes; unavailable/rate-limited requests show a retry message, with saved counts labeled when available. The page supports the system light/dark setting and has a noindex directive.
 
